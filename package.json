@@ -1,0 +1,64 @@
+{
+  "name": "clonekap",
+  "version": "1.0.0",
+  "description": "AI-Powered Video Editor with Remotion, Next.js, and Node.js",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "worker"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:worker\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:worker": "cd worker && npm run dev",
+    "build": "npm run build:backend && npm run build:worker && npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build:worker": "cd worker && npm run build",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:worker\" \"npm run start:frontend\"",
+    "start:frontend": "cd frontend && npm run start",
+    "start:backend": "cd backend && npm run start",
+    "start:worker": "cd worker && npm run start",
+    "start:railway": "node start-railway.js",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../worker && npm install",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up --build",
+    "docker:prod": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "db:migrate": "cd backend && npx prisma migrate dev",
+    "db:generate": "cd backend && npx prisma generate",
+    "db:studio": "cd backend && npx prisma studio",
+    "db:reset": "cd backend && npx prisma migrate reset",
+    "test": "npm run test:backend && npm run test:worker",
+    "test:backend": "cd backend && npm test",
+    "test:worker": "cd worker && npm test",
+    "test:b2": "node scripts/test-b2-connection.js",
+    "lint": "npm run lint:frontend && npm run lint:backend && npm run lint:worker",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:worker": "cd worker && npm run lint",
+    "clean": "rm -rf node_modules frontend/node_modules backend/node_modules worker/node_modules frontend/.next backend/dist worker/dist",
+    "setup": "npm run install:all && npm run db:generate && cp env.example .env"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "video-editor",
+    "remotion",
+    "nextjs",
+    "nodejs",
+    "ai",
+    "whisper",
+    "tts",
+    "docker",
+    "typescript"
+  ],
+  "author": "CloneKap Team",
+  "license": "MIT"
+}

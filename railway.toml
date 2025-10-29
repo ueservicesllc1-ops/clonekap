@@ -1,0 +1,29 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.railway"
+
+[deploy]
+startCommand = "npm run start:railway"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 100
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+[env]
+NODE_ENV = "production"
+PORT = "3000"
+
+# Backblaze B2 Configuration
+B2_ENDPOINT = "https://s3.us-east-005.backblazeb2.com"
+B2_ACCESS_KEY_ID = "005c2b526be0baa000000001e"
+B2_SECRET_ACCESS_KEY = "K005XGle8aqHtbey2+8O4hMmEbPPqLA"
+B2_BUCKET = "clonekap"
+B2_REGION = "us-east-005"
+
+# JWT Configuration (will be overridden by Railway variables)
+JWT_SECRET = "your-super-secret-jwt-key-change-in-production"
+JWT_REFRESH_SECRET = "your-super-secret-refresh-key-change-in-production"
+
+# URLs (will be overridden by Railway variables)
+FRONTEND_URL = "https://your-app-name.railway.app"
+BACKEND_URL = "https://your-app-name.railway.app"
